@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guidude — Beta Launch Tracker</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      background: linear-gradient(145deg, #0D0D12 0%, #15161E 50%, #0D0D12 100%);
+      color: #E0E0E8;
+      min-height: 100vh;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <script>
+var h=React.createElement,useState=React.useState,useEffect=React.useEffect;
+
+var TASKS=[
+{id:"0a1",phase:0,track:"A",title:"Record raw demo video footage",detail:"Walk toward a POI \u2192 auto-narration triggers \u2192 ask follow-up question \u2192 show map replay. Film multiple takes, aim for 2-3 min raw.",day:"Day 1",effort:"2h",depends:[]},
+{id:"0a2",phase:0,track:"A",title:"Edit demo video to 60-90 seconds + add subtitles",detail:"Trim to best moments. Add subtitles (85% of LinkedIn videos watched muted). Export in 1080p square (LinkedIn) and 9:16 (Instagram).",day:"Day 2",effort:"2h",depends:["0a1"]},
+{id:"0a3",phase:0,track:"A",title:"Cut a 20-30 second teaser clip from the demo",detail:"Extract the POI auto-trigger moment \u2014 the 'wow' moment. This goes in the Day 1 LinkedIn post.",day:"Day 2",effort:"30m",depends:["0a1"]},
+{id:"0b1",phase:0,track:"B",title:"Register domain \u2014 guidude.com \u2713",detail:"Domain secured. Point DNS to hosting (GitHub Pages, Vercel, or Netlify).",day:"Day 1",effort:"30m",depends:[]},
+{id:"0b2",phase:0,track:"B",title:"Set up email signup (Mailchimp/Beehiiv free tier)",detail:"Create list, design confirmation email, get embed code or API endpoint for landing page.",day:"Day 1",effort:"1h",depends:[]},
+{id:"0b3",phase:0,track:"B",title:"Build & deploy Guidude landing page",detail:"Headline, demo video embed, 3-4 feature highlights with icons, email signup form, InitHere branding, supported cities, App Store/Play Store buttons or 'Coming Soon'. Deploy to guidude.com.",day:"Day 2-3",effort:"4-6h",depends:["0b1","0b2","0a2"]},
+{id:"0c1",phase:0,track:"C",title:"Create social media accounts",detail:"LinkedIn company page for InitHere ApS (if needed), Instagram for Guidude, Twitter/X for Guidude. Use consistent branding.",day:"Day 1",effort:"1h",depends:[]},
+{id:"0c2",phase:0,track:"C",title:"Design basic brand assets in Canva",detail:"Logo lockup, social media profile/cover images, post templates. Keep it consistent across platforms.",day:"Day 1-2",effort:"2h",depends:[]},
+{id:"0c3",phase:0,track:"C",title:"Create Product Hunt account & start listing draft",detail:"Sign up, start filling in product details. Tagline (60 chars): 'AI tour guide that narrates as you walk \u2014 hands-free'. Don't publish yet.",day:"Day 2",effort:"1h",depends:[]},
+{id:"1a",phase:1,track:"A",title:"LinkedIn: Founder Story post + teaser clip",detail:"Post as yourself (not company page). 'Why I built this' angle. Attach 20-30s teaser. Link to guidude.com in first comment.",day:"Day 4",effort:"1.5h",depends:["0a3","0b3"]},
+{id:"1b",phase:1,track:"A",title:"Reddit: Post in 5 subreddits",detail:"r/solotravel, r/travel, r/digitalnomad, r/startups, r/artificial. Story-driven, not salesy. Offer beta access. Link to guidude.com. Engage with ALL comments.",day:"Day 5",effort:"2h + ongoing",depends:["0b3"]},
+{id:"1c",phase:1,track:"A",title:"LinkedIn: Full demo video post",detail:"Upload the 60-90s demo. Walk through features in caption: auto-narration, voice Q&A, multi-language, personalization, background mode. CTA: 'Beta access opens in 5 days'.",day:"Day 6",effort:"1h",depends:["0a2"]},
+{id:"1d",phase:1,track:"B",title:"Identify & message 20-30 travel bloggers/influencers",detail:"Target micro-influencers (5k-100k followers) on LinkedIn, Instagram, YouTube. Personalize each message. Offer free beta access.",day:"Day 6-7",effort:"3-4h",depends:["0b3"]},
+{id:"1e",phase:1,track:"A",title:"LinkedIn: Behind-the-scenes technical post",detail:"'The hardest part wasn't the AI \u2014 it was the GPS.' Explain POI scoring system. Builds credibility with tech audience & investors.",day:"Day 8",effort:"1h",depends:[]},
+{id:"1f",phase:1,track:"B",title:"Email tourism boards of supported cities",detail:"Pitch collaboration angle: 'We've added [City] to Guidude and would love to promote it to visitors.'",day:"Day 9",effort:"2h",depends:["0b3"]},
+{id:"1g",phase:1,track:"C",title:"Finalize Product Hunt listing",detail:"Complete description, upload gallery (screenshots + demo video), write first comment, schedule launch for Day 11 at 12:01am PST.",day:"Day 9-10",effort:"2h",depends:["0a2","0c3"]},
+{id:"1h",phase:1,track:"C",title:"Rally network for Product Hunt launch day support",detail:"DM friends, colleagues, LinkedIn connections \u2014 ask them to upvote on launch morning. Prepare a copy-paste message.",day:"Day 10",effort:"1h",depends:["1g"]},
+{id:"2a",phase:2,track:"A",title:"\uD83D\uDE80 LAUNCH DAY \u2014 Go live on Product Hunt",detail:"Publish listing at 12:01am PST. Monitor and respond to every comment. Share PH link on all channels.",day:"Day 11",effort:"Full day",depends:["1g","1h"]},
+{id:"2b",phase:2,track:"A",title:"Launch Day \u2014 LinkedIn announcement",detail:"'Today we open Guidude beta \u2014 here's the link.' Post with energy, link to guidude.com and Product Hunt. Tag supporters.",day:"Day 11",effort:"1h",depends:["0b3"]},
+{id:"2c",phase:2,track:"A",title:"Launch Day \u2014 Update Reddit threads + new posts",detail:"Go back to Week 1 Reddit threads with an update. Post new launch announcement in relevant subs.",day:"Day 11",effort:"1h",depends:["1b"]},
+{id:"2d",phase:2,track:"B",title:"Launch Day \u2014 Email the waitlist",detail:"Send beta access link to everyone who signed up. Personal tone: 'You're in \u2014 here's your access.'",day:"Day 11",effort:"1h",depends:["0b2"]},
+{id:"2e",phase:2,track:"B",title:"Launch Day \u2014 Thank-you messages to supporters",detail:"Message everyone who engaged during Week 1 \u2014 bloggers, commenters, connections. Personal, not automated.",day:"Day 11",effort:"1h",depends:[]},
+{id:"2f",phase:2,track:"A",title:"Day 12 \u2014 Share first user feedback",detail:"Screenshot or quote early beta user reactions (with permission). Post on LinkedIn: 'First feedback from a Guidude beta user in [city]...'",day:"Day 12",effort:"1h",depends:["2a"]},
+{id:"2g",phase:2,track:"A",title:"Day 12 \u2014 Post 'Day 1 numbers' transparency update",detail:"Share real metrics: signups, installs, countries, feedback received. Honesty and transparency build trust.",day:"Day 12",effort:"1h",depends:["2a"]},
+{id:"2h",phase:2,track:"A",title:"Days 13-14 \u2014 Sustained engagement",detail:"Reply to every comment, DM, and email personally. Post follow-up content (more feedback, learnings, what's next). Don't disappear after launch day.",day:"Day 13-14",effort:"Ongoing",depends:["2a"]}
+];
+
+var PHASES=[
+{id:0,label:"Foundation",color:"#E8A838",icon:"\u2699\uFE0F"},
+{id:1,label:"Build Anticipation",color:"#5B8DEF",icon:"\uD83D\uDCE2"},
+{id:2,label:"Launch Week",color:"#4ADE80",icon:"\uD83D\uDE80"}
+];
+
+var TARGETS=[
+{label:"Email signups",target:"200+"},{label:"PH upvotes",target:"100+"},
+{label:"Beta installs",target:"50\u2013100"},{label:"LinkedIn impressions",target:"5,000+"},
+{label:"Feedback responses",target:"20+"}
+];
+
+var SK="guidude-launch-completed";
+
+function LaunchTracker(){
+  var cs=useState({}),completed=cs[0],setCompleted=cs[1];
+  var es=useState(null),expandedTask=es[0],setExpandedTask=es[1];
+  var fs=useState("all"),filter=fs[0],setFilter=fs[1];
+
+  useEffect(function(){try{var s=localStorage.getItem(SK);if(s)setCompleted(JSON.parse(s));}catch(e){}},[]);
+
+  function toggleComplete(id){
+    var next={};Object.keys(completed).forEach(function(k){next[k]=completed[k];});
+    next[id]=!next[id];setCompleted(next);
+    try{localStorage.setItem(SK,JSON.stringify(next));}catch(e){}
+  }
+
+  var totalTasks=TASKS.length;
+  var doneTasks=Object.values(completed).filter(Boolean).length;
+  var pct=Math.round((doneTasks/totalTasks)*100);
+  var filteredTasks=filter==="all"?TASKS:TASKS.filter(function(t){return t.phase===parseInt(filter);});
+
+  function phaseProgress(pid){
+    var pt=TASKS.filter(function(t){return t.phase===pid;});
+    var pd=pt.filter(function(t){return completed[t.id];}).length;
+    return{done:pd,total:pt.length};
+  }
+
+  function allDepsComplete(task){return task.depends.every(function(d){return completed[d];});}
+
+  return h("div",{style:{padding:"24px 16px",minHeight:"100vh"}},
+    h("div",{style:{maxWidth:720,margin:"0 auto"}},
+      h("div",{style:{marginBottom:8,display:"flex",alignItems:"center",gap:10}},
+        h("span",{style:{fontFamily:"'Space Mono',monospace",fontSize:11,letterSpacing:3,textTransform:"uppercase",color:"#5B8DEF"}},"Guidude"),
+        h("span",{style:{color:"#333",fontSize:11}},"\u25B8"),
+        h("span",{style:{fontFamily:"'Space Mono',monospace",fontSize:11,letterSpacing:3,textTransform:"uppercase",color:"#666"}},"Beta Launch")
+      ),
+      h("h1",{style:{fontSize:28,fontWeight:700,margin:"0 0 4px 0",background:"linear-gradient(135deg,#fff 30%,#5B8DEF)",WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent"}},"2-Week Launch Tracker"),
+      h("p",{style:{color:"#777",fontSize:14,margin:"0 0 24px 0"}},totalTasks+" tasks \u00B7 "+doneTasks+" done \u00B7 "+(totalTasks-doneTasks)+" remaining"),
+
+      h("div",{style:{background:"#1A1B24",borderRadius:12,padding:20,marginBottom:20,border:"1px solid #252630"}},
+        h("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"baseline",marginBottom:10}},
+          h("span",{style:{fontWeight:600,fontSize:14}},"Overall Progress"),
+          h("span",{style:{fontFamily:"'Space Mono',monospace",fontSize:22,fontWeight:700,color:pct===100?"#4ADE80":"#5B8DEF"}},pct+"%")
+        ),
+        h("div",{style:{height:8,background:"#252630",borderRadius:4,overflow:"hidden"}},
+          h("div",{style:{height:"100%",width:pct+"%",background:pct===100?"linear-gradient(90deg,#4ADE80,#22C55E)":"linear-gradient(90deg,#5B8DEF,#818CF8)",borderRadius:4,transition:"width 0.4s ease"}})
+        )
+      ),
+
+      h("div",{style:{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:10,marginBottom:20}},
+        PHASES.map(function(ph){
+          var p=phaseProgress(ph.id),isActive=filter===String(ph.id);
+          return h("button",{key:ph.id,onClick:function(){setFilter(isActive?"all":String(ph.id));},style:{background:isActive?ph.color+"18":"#1A1B24",border:"1px solid "+(isActive?ph.color+"55":"#252630"),borderRadius:10,padding:"14px 10px 12px",cursor:"pointer",textAlign:"center",transition:"all 0.2s",color:"inherit",fontFamily:"inherit"}},
+            h("div",{style:{fontSize:18,marginBottom:4}},ph.icon),
+            h("div",{style:{fontSize:12,fontWeight:600,color:ph.color,marginBottom:2}},ph.label),
+            h("div",{style:{fontFamily:"'Space Mono',monospace",fontSize:11,color:"#666"}},p.done+"/"+p.total)
+          );
+        })
+      ),
+
+      h("div",{style:{display:"flex",flexDirection:"column",gap:6}},
+        filteredTasks.map(function(task){
+          var done=!!completed[task.id],expanded=expandedTask===task.id;
+          var phase=PHASES.find(function(p){return p.id===task.phase;});
+          var blocked=!allDepsComplete(task)&&!done;
+          return h("div",{key:task.id,style:{background:done?"#141519":"#1A1B24",border:"1px solid "+(done?"#1E1F26":blocked?"#3A2020":"#252630"),borderRadius:10,overflow:"hidden",opacity:done?0.55:1,transition:"all 0.2s"}},
+            h("div",{style:{display:"flex",alignItems:"flex-start",padding:"14px",gap:12,cursor:"pointer"},onClick:function(){setExpandedTask(expanded?null:task.id);}},
+              h("div",{onClick:function(e){e.stopPropagation();if(!blocked)toggleComplete(task.id);},style:{width:22,height:22,minWidth:22,borderRadius:6,border:"2px solid "+(done?phase.color:blocked?"#552222":"#3A3B48"),background:done?phase.color:"transparent",display:"flex",alignItems:"center",justifyContent:"center",cursor:blocked?"not-allowed":"pointer",marginTop:1,transition:"all 0.2s"}},
+                done?h("svg",{width:13,height:13,viewBox:"0 0 16 16",fill:"none"},h("path",{d:"M3.5 8.5L6.5 11.5L12.5 4.5",stroke:"#0D0D12",strokeWidth:2.5,strokeLinecap:"round",strokeLinejoin:"round"})):null
+              ),
+              h("div",{style:{flex:1,minWidth:0}},
+                h("div",{style:{fontSize:14,fontWeight:500,color:done?"#666":"#E0E0E8",textDecoration:done?"line-through":"none",lineHeight:1.4}},task.title),
+                h("div",{style:{display:"flex",alignItems:"center",gap:8,marginTop:6,flexWrap:"wrap"}},
+                  h("span",{style:{fontFamily:"'Space Mono',monospace",fontSize:10,color:phase.color,background:phase.color+"15",padding:"2px 7px",borderRadius:4}},task.day),
+                  h("span",{style:{fontFamily:"'Space Mono',monospace",fontSize:10,color:"#666"}},"~"+task.effort),
+                  blocked?h("span",{style:{fontSize:10,color:"#EF4444",background:"#EF444415",padding:"2px 7px",borderRadius:4}},"blocked"):null
+                )
+              ),
+              h("div",{style:{color:"#555",fontSize:14,transform:expanded?"rotate(90deg)":"none",transition:"transform 0.2s",marginTop:2}},"\u25B8")
+            ),
+            expanded?h("div",{style:{padding:"0 14px 14px 48px",fontSize:13,color:"#999",lineHeight:1.6,borderTop:"1px solid #252630",paddingTop:12}},
+              task.detail,
+              task.depends.length>0?h("div",{style:{marginTop:8,fontSize:11,color:"#666"}},
+                h("span",{style:{color:"#555",fontWeight:600}},"Depends on: "),
+                task.depends.map(function(d){var t=TASKS.find(function(t){return t.id===d;});return t?t.title:d;}).join(" \u2192 ")
+              ):null
+            ):null
+          );
+        })
+      ),
+
+      h("div",{style:{marginTop:24,background:"#1A1B24",border:"1px solid #252630",borderRadius:12,padding:"16px 18px"}},
+        h("div",{style:{fontFamily:"'Space Mono',monospace",fontSize:11,letterSpacing:2,textTransform:"uppercase",color:"#5B8DEF",marginBottom:12}},"Success Targets"),
+        h("div",{style:{display:"flex",flexWrap:"wrap",gap:10}},
+          TARGETS.map(function(t){
+            return h("div",{key:t.label,style:{background:"#13141A",border:"1px solid #252630",borderRadius:8,padding:"10px 14px",flex:"1 1 140px"}},
+              h("div",{style:{fontFamily:"'Space Mono',monospace",fontSize:16,fontWeight:700,color:"#fff"}},t.target),
+              h("div",{style:{fontSize:11,color:"#666",marginTop:2}},t.label)
+            );
+          })
+        )
+      ),
+
+      h("p",{style:{textAlign:"center",fontSize:11,color:"#444",marginTop:20,fontFamily:"'Space Mono',monospace"}},"Progress saves automatically in your browser")
+    )
+  );
+}
+
+ReactDOM.render(h(LaunchTracker),document.getElementById("root"));
+  </script>
+</body>
+</html>
